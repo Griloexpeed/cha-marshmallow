@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>Chá de Bebê & Casa Nova — Matheus, Mel & Nossa MarshMallow</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,26 +113,28 @@
     /* Hero */
     .hero-grid {
       display: grid;
-      grid-template-columns: 310px 1fr;
+      grid-template-columns: 330px 1fr;
       gap: 28px;
       align-items: center;
     }
 
+    /* Foto 100% livre + MarshMallow e balão posicionados abaixo */
     .photo-stage {
       position: relative;
       display: flex;
-      justify-content: center;
-      padding-bottom: 18px;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
     }
 
     .couple-frame {
-      width: 260px;
-      height: 225px;
+      width: 270px;
+      height: 235px;
       background: var(--branco);
-      padding: 10px 10px 26px;
+      padding: 10px 10px 24px;
       border-radius: 18px;
       box-shadow: 0 12px 28px rgba(107, 79, 79, 0.14);
-      transform: rotate(-2deg);
+      transform: rotate(-1.5deg);
       position: relative;
       overflow: hidden;
       border: 1px solid var(--rosa-claro);
@@ -167,50 +170,67 @@
     }
 
     .mascot-hero-wrap {
-      position: absolute;
-      right: 2px;
-      bottom: 0;
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 330px;
       cursor: pointer;
-      z-index: 3;
       user-select: none;
+    }
+
+    .mascot-img {
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(107, 79, 79, 0.16));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mascot-hero-wrap:hover .mascot-img {
+      transform: translateY(-4px) scale(1.06);
+    }
+
+    .mascot-pop {
+      animation: mascotSwapPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes mascotSwapPop {
+      0% { transform: scale(0.75) rotate(-8deg); opacity: 0.5; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
     }
 
     .mascot-bubble {
       background: var(--branco);
       border: 2px solid var(--rosa-marshmallow);
       border-radius: 16px;
-      padding: 8px 12px;
-      font-size: 0.78rem;
+      padding: 10px 13px;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--doce-de-leite);
-      max-width: 195px;
-      box-shadow: 0 6px 16px rgba(217, 91, 114, 0.14);
-      margin-bottom: 6px;
+      flex: 1;
+      box-shadow: 0 6px 16px rgba(217, 91, 114, 0.12);
       position: relative;
-      line-height: 1.35;
-      transition: transform 0.2s ease;
+      line-height: 1.38;
+      text-align: left;
     }
-    .mascot-bubble::after {
+    .mascot-bubble::before {
       content: '';
       position: absolute;
-      bottom: -8px;
-      right: 26px;
-      border-width: 8px 7px 0 7px;
+      left: -9px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-width: 7px 9px 7px 0;
       border-style: solid;
-      border-color: var(--rosa-marshmallow) transparent transparent transparent;
+      border-color: transparent var(--rosa-marshmallow) transparent transparent;
     }
 
-    .mascot-svg {
-      width: 78px;
-      height: 86px;
-      filter: drop-shadow(0 6px 10px rgba(107, 79, 79, 0.14));
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .mascot-hero-wrap:hover .mascot-svg {
-      transform: translateY(-4px) scale(1.05);
+    .mascot-click-hint {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--rose-destaque);
+      margin-top: 4px;
+      font-weight: 800;
     }
 
     .hero-info h1 {
@@ -331,7 +351,7 @@
 
     .pregnancy-stage {
       position: relative;
-      padding: 36px 56px 26px 12px;
+      padding: 46px 56px 26px 12px;
       background: linear-gradient(90deg, #FFF9FA 0%, var(--creme-baunilha) 100%);
       border-radius: 16px;
       border: 1px dashed rgba(255, 166, 185, 0.7);
@@ -353,7 +373,7 @@
 
     .preg-walker {
       position: absolute;
-      top: -36px;
+      top: -46px;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
@@ -363,9 +383,10 @@
       z-index: 3;
     }
 
-    .preg-walker svg {
-      width: 46px;
-      height: 50px;
+    .preg-walker img, .preg-walker svg {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
       animation: gentleWalk 1.8s ease-in-out infinite;
     }
 
@@ -996,26 +1017,43 @@
       color: var(--doce-de-leite);
     }
 
-    /* Floating Celebration Overlay */
+    /* Explosão / Saltos de todas as 16 versões da MarshMallow */
     .celebration-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 2000;
+      z-index: 2500;
       overflow: hidden;
     }
 
-    .falling-item {
-      position: absolute;
-      top: -50px;
-      font-size: 1.7rem;
-      animation: fallDown 2.6s linear forwards;
+    .jumping-mascot {
+      position: fixed;
+      bottom: -95px;
+      pointer-events: none;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(107, 79, 79, 0.22));
+      animation: mascotJump var(--dur, 2.3s) cubic-bezier(0.22, 0.85, 0.36, 1) var(--delay, 0s) forwards;
     }
 
-    @keyframes fallDown {
-      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-      85% { opacity: 1; }
-      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    @keyframes mascotJump {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.45) rotate(0deg);
+        opacity: 0;
+      }
+      14% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(var(--peak, -70vh)) translateX(var(--drift, 24px)) scale(1.1) rotate(var(--rot, 16deg));
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(70px) translateX(calc(var(--drift, 24px) * 1.8)) scale(0.85) rotate(calc(var(--rot, 16deg) * 2));
+        opacity: 0;
+      }
     }
 
     .toast {
@@ -1103,11 +1141,12 @@
             </div>
           </div>
 
-          <div class="mascot-hero-wrap" onclick="cycleMascotPhrase()" title="Clique na MarshMallow!">
-            <div class="mascot-bubble" id="mascotBubble">
-              Oi, titio e titia! Sejam bem-vindos ao meu Chá de Bebê &amp; Casa Nova! 💖
+          <div class="mascot-hero-wrap" onclick="cycleMascotPhrase()" title="Clique na MarshMallow para trocar a roupinha e a frase!">
+            <div id="heroMascotSvg" style="flex-shrink:0;"></div>
+            <div class="mascot-bubble">
+              <span id="mascotBubble">Oi, titio e titia! Sejam bem-vindos ao meu Chá de Bebê &amp; Casa Nova! 💖</span>
+              <span class="mascot-click-hint">✨ Clique em mim!</span>
             </div>
-            <div id="heroMascotSvg"></div>
           </div>
         </div>
 
@@ -1262,7 +1301,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Pix (Layout Oficial Aprovado) -->
+  <!-- MODAL: Pix -->
   <div class="modal-backdrop" id="pixModal">
     <div class="modal-box modal-pix">
       <div class="modal-header">
@@ -1438,7 +1477,12 @@
       'Lembrete fofo: os presentes são sugestões! Qualquer marca ou loja vale! 🛍️',
       'Estou crescendo a cada semana para conhecer o papai Matheus e a mamãe Mel! 🍼',
       'Se preferir ajudar com Pix, eu fico no cantinho pronta para te ajudar! ✨',
-      'Obrigada por fazer parte desse momento tão especial da nossa família! 🏡'
+      'Obrigada por fazer parte desse momento tão especial da nossa família! 🏡',
+      'Psiu... disfarce ativado: certamente NÃO sou a MarshMallow! 🥸',
+      'Já estou treinando meu kung-fu para dar vários chutinhos na barriga! 🥋',
+      'Qual casa de magia será que o Chapéu Seletor vai escolher para mim? 🪄',
+      'Uma MarshMallow nunca se atrasa — ela chega exatamente na hora certa! 🧙‍♀️',
+      'Você tem meu arco, meu machado e todo o meu carinho! 🏹🪓'
     ];
     let mascotPhraseIdx = 0;
 
@@ -1457,47 +1501,106 @@
     };
 
     // =========================================================================
-    // 3. MASCOTE MARSHMALLOW (SVG KAWAII ROSA E BRANCO)
+    // 3. TODAS AS 16 VERSÕES 3D DA MARSHMALLOW (ROTAÇÃO SEM REPETIÇÃO + EXPLOSÃO)
     // =========================================================================
-    function getMascotSvg(width = 74, withPhone = false) {
+    const MASCOT_VERSIONS = [
+      { id: 'base',       src: 'assets/mm-base.png',       name: 'Clássica' },
+      { id: 'kungfu',     src: 'assets/mm-kungfu.png',     name: 'Kung-Fu' },
+      { id: 'dino',       src: 'assets/mm-dino.png',       name: 'Pijama Dinossauro' },
+      { id: 'cientista',  src: 'assets/mm-cientista.png',  name: 'Cientista' },
+      { id: 'filosofa',   src: 'assets/mm-filosofa.png',   name: 'Filósofa' },
+      { id: 'disfarce',   src: 'assets/mm-disfarce.png',   name: 'Certamente não é a MarshMallow' },
+      { id: 'grifinoria', src: 'assets/mm-grifinoria.png', name: 'Grifinória' },
+      { id: 'sonserina',  src: 'assets/mm-sonserina.png',  name: 'Sonserina' },
+      { id: 'corvinal',   src: 'assets/mm-corvinal.png',   name: 'Corvinal' },
+      { id: 'lufalufa',   src: 'assets/mm-lufalufa.png',   name: 'Lufa-Lufa' },
+      { id: 'legolas',    src: 'assets/mm-legolas.png',    name: 'Arqueira Élfica' },
+      { id: 'machado',    src: 'assets/mm-machado.png',    name: 'Guerreira do Machado' },
+      { id: 'gandalf',    src: 'assets/mm-gandalf.png',    name: 'Maga Branca' },
+      { id: 'acenando',   src: 'assets/mm-acenando.png',   name: 'Acenando' },
+      { id: 'pulando',    src: 'assets/mm-pulando.png',    name: 'Pulando de Alegria' },
+      { id: 'sentada',    src: 'assets/mm-sentada.png',    name: 'Sentadinha Fofa' }
+    ];
+
+    let mascotDeck = [];
+    let currentHeroMascotId = null;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getNextMascot(excludeId = null) {
+      if (mascotDeck.length === 0) {
+        mascotDeck = shuffleArray(MASCOT_VERSIONS);
+      }
+      let idx = mascotDeck.findIndex(m => m.id !== excludeId);
+      if (idx === -1) {
+        mascotDeck = shuffleArray(MASCOT_VERSIONS);
+        idx = mascotDeck.findIndex(m => m.id !== excludeId);
+        if (idx === -1) idx = 0;
+      }
+      const [picked] = mascotDeck.splice(idx, 1);
+      return picked;
+    }
+
+    function getFallbackSvg(width = 74) {
       return `
         <svg viewBox="0 0 120 130" width="${width}" height="${Math.round(width * 1.08)}" xmlns="http://www.w3.org/2000/svg" aria-label="Mascote MarshMallow">
-          <defs>
-            <clipPath id="mmBodyClip${withPhone ? 'P' : 'N'}">
-              <rect x="26" y="16" width="68" height="82" rx="28" ry="28" />
-            </clipPath>
-          </defs>
-          <!-- Perninhas -->
           <rect x="40" y="92" width="12" height="22" rx="6" fill="#FFD6E0" stroke="#6B4F4F" stroke-width="3"/>
           <rect x="68" y="92" width="12" height="22" rx="6" fill="#FFD6E0" stroke="#6B4F4F" stroke-width="3"/>
-          <!-- Bracinhos -->
-          <path d="M27 56 C12 52, 10 66, 23 70" fill="none" stroke="#6B4F4F" stroke-width="4.5" stroke-linecap="round"/>
-          <path d="M93 56 C108 52, 110 66, 97 70" fill="none" stroke="#6B4F4F" stroke-width="4.5" stroke-linecap="round"/>
-          <!-- Corpo torcido rosa e branco -->
-          <g clip-path="url(#mmBodyClip${withPhone ? 'P' : 'N'})">
-            <rect x="26" y="16" width="68" height="82" fill="#FFFFFF"/>
-            <path d="M16 32 L110 8 L110 28 L16 52 Z" fill="#FFA6B9" opacity="0.72"/>
-            <path d="M16 62 L110 38 L110 58 L16 82 Z" fill="#FFA6B9" opacity="0.72"/>
-            <path d="M16 92 L110 68 L110 88 L16 112 Z" fill="#FFA6B9" opacity="0.72"/>
-          </g>
-          <rect x="26" y="16" width="68" height="82" rx="28" ry="28" fill="none" stroke="#6B4F4F" stroke-width="3.2"/>
-          <!-- Olhinhos e sorriso kawaii -->
+          <rect x="26" y="16" width="68" height="82" rx="28" ry="28" fill="#FFD6E0" stroke="#6B4F4F" stroke-width="3.2"/>
           <circle cx="46" cy="57" r="4.2" fill="#6B4F4F"/>
-          <circle cx="44.6" cy="55.5" r="1.4" fill="#FFFFFF"/>
           <circle cx="74" cy="57" r="4.2" fill="#6B4F4F"/>
-          <circle cx="72.6" cy="55.5" r="1.4" fill="#FFFFFF"/>
-          <ellipse cx="38" cy="65" rx="6.5" ry="4" fill="#FF8DA6" opacity="0.55"/>
-          <ellipse cx="82" cy="65" rx="6.5" ry="4" fill="#FF8DA6" opacity="0.55"/>
           <path d="M53 64 Q60 72 67 64" fill="none" stroke="#6B4F4F" stroke-width="3.2" stroke-linecap="round"/>
-          ${withPhone ? `
-            <g transform="translate(88,46) rotate(12)">
-              <rect x="0" y="0" width="22" height="34" rx="5" fill="#FFFFFF" stroke="#005F56" stroke-width="2.6"/>
-              <circle cx="11" cy="17" r="6.5" fill="#005F56"/>
-              <path d="M8.5 16.5 Q11 20 14 14.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-            </g>
-          ` : ''}
         </svg>
       `;
+    }
+
+    function getMascotHtml(size = 86, mascotObj = null, animatePop = false) {
+      const m = mascotObj || getNextMascot();
+      return `<img src="${m.src}" alt="MarshMallow ${esc(m.name)}" title="MarshMallow — ${esc(m.name)}" class="mascot-img ${animatePop ? 'mascot-pop' : ''}" style="width:${size}px; height:${size}px;" onerror="this.onerror=null; this.outerHTML=getFallbackSvg(${size});" />`;
+    }
+
+    // Explosão com TODAS as 16 versões da MarshMallow saltando pela tela
+    function spawnMascotBurst(rounds = 1) {
+      const layer = document.getElementById('celebrationLayer');
+      let items = [];
+      for (let r = 0; r < rounds; r++) {
+        items = items.concat(shuffleArray(MASCOT_VERSIONS));
+      }
+
+      items.forEach((m, i) => {
+        const img = document.createElement('img');
+        img.src = m.src;
+        img.alt = m.name;
+        img.className = 'jumping-mascot';
+
+        const size = 54 + Math.round(Math.random() * 24);
+        const leftPct = 3 + ((i + 0.5) / items.length) * 90 + (Math.random() * 6 - 3);
+        const peakVh = -(48 + Math.random() * 34);
+        const driftPx = Math.round(Math.random() * 90 - 45);
+        const rotDeg = Math.round(Math.random() * 44 - 22);
+        const delayS = (Math.random() * 0.55).toFixed(2);
+        const durS = (1.85 + Math.random() * 0.85).toFixed(2);
+
+        img.style.width = size + 'px';
+        img.style.height = size + 'px';
+        img.style.left = Math.max(2, Math.min(92, leftPct)) + 'vw';
+        img.style.setProperty('--peak', peakVh + 'vh');
+        img.style.setProperty('--drift', driftPx + 'px');
+        img.style.setProperty('--rot', rotDeg + 'deg');
+        img.style.setProperty('--delay', delayS + 's');
+        img.style.setProperty('--dur', durS + 's');
+
+        img.onerror = () => img.remove();
+        layer.appendChild(img);
+        setTimeout(() => img.remove(), (Number(delayS) + Number(durS) + 0.2) * 1000);
+      });
     }
 
     // =========================================================================
@@ -1611,7 +1714,6 @@
         state.gifts = giftsRes.data || [];
         state.activities = actRes.data || [];
 
-        // Trava anti-abandono: destravar automaticamente reservas expiradas
         const now = new Date();
         const expiredIds = [];
         for (const item of state.gifts) {
@@ -2010,6 +2112,7 @@
       });
 
       closeModal('actionModal');
+      spawnMascotBurst(1);
       showToast(`Presente reservado por ${prazo} dias! ⏳`);
       await loadAllData();
     }
@@ -2062,9 +2165,11 @@
     }
 
     // =========================================================================
-    // 8. MODAL PIX (QR CODE EMV AO VIVO + CONFERÊNCIA MEL + AJUDA WHATSAPP)
+    // 8. MODAL PIX (QR CODE EMV AO VIVO + EXPLOSÃO DE TODAS AS 16 VERSÕES)
     // =========================================================================
     function openPixModal(giftId) {
+      spawnMascotBurst(1);
+
       if (!state.guest) {
         openGuestModal({ type: 'pix', giftId });
         return;
@@ -2078,9 +2183,8 @@
       amountInput.value = state.pixGift && state.pixGift.preco_sugerido ? Number(state.pixGift.preco_sugerido).toFixed(2) : '';
       document.getElementById('pixNoteInput').value = '';
       document.getElementById('pixOwnerName').textContent = state.config.nome_titular_pix || 'Mel (Nome completo a configurar no Admin)';
-      document.getElementById('pixMascotSvg').innerHTML = getMascotSvg(68, true);
+      document.getElementById('pixMascotSvg').innerHTML = getMascotHtml(78, getNextMascot());
 
-      // WhatsApp help links
       const helpBtns = document.getElementById('pixHelpBtns');
       const msgHelp = `Oi! Estou no site do Chá da MarshMallow e fiquei com uma dúvida sobre o Pix.`;
       const urlMatheus = buildWhatsAppUrl(state.config.whatsapp_matheus, msgHelp);
@@ -2186,31 +2290,22 @@
     function cycleMascotPhrase() {
       mascotPhraseIdx = (mascotPhraseIdx + 1) % MASCOT_PHRASES.length;
       document.getElementById('mascotBubble').textContent = MASCOT_PHRASES[mascotPhraseIdx];
-      spawnRain(['💖', '🍬', '✨'], 8);
-    }
 
-    function spawnRain(symbols, count = 22) {
-      const layer = document.getElementById('celebrationLayer');
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement('div');
-        el.className = 'falling-item';
-        el.textContent = symbols[i % symbols.length];
-        el.style.left = Math.random() * 96 + 'vw';
-        el.style.animationDelay = (Math.random() * 0.9) + 's';
-        el.style.fontSize = (1.2 + Math.random() * 1.1) + 'rem';
-        layer.appendChild(el);
-        setTimeout(() => el.remove(), 3600);
-      }
+      const nextMascot = getNextMascot(currentHeroMascotId);
+      currentHeroMascotId = nextMascot.id;
+      document.getElementById('heroMascotSvg').innerHTML = getMascotHtml(94, nextMascot, true);
+
+      spawnMascotBurst(1);
     }
 
     function triggerCelebration(guestName, itemName) {
       const modes = [
-        { title: 'Chuva de MarshMallows! 🍬💖', symbols: ['🍬', '💖', '✨', '🍼'], msg: 'A MarshMallow ficou tão feliz que fez chover marshmallows pela tela!' },
-        { title: 'Beijinho da MarshMallow! 😘💚', symbols: ['💖', '💚', '😘', '✨'], msg: 'A MarshMallow mandou um beijinho cheio de corações rosa e Verde Pavão!' },
-        { title: 'Dancinha Feliz! 💃🎉', symbols: ['🎉', '💖', '🏡', '🍼'], msg: 'A MarshMallow fez uma dancinha comemorando seu carinho!' }
+        { title: 'Festa das MarshMallows! 🎉💖', msg: 'Todas as 16 versões da MarshMallow pularam juntas comemorando o seu carinho!' },
+        { title: 'Beijinho da MarshMallow! 😘💚', msg: 'A turma inteira da MarshMallow veio agradecer por fazer parte desse momento!' },
+        { title: 'Dancinha Feliz! 💃✨', msg: 'A MarshMallow vestiu todas as roupinhas para celebrar com vocês!' }
       ];
       const chosen = modes[Math.floor(Math.random() * modes.length)];
-      spawnRain(chosen.symbols, 26);
+      spawnMascotBurst(2);
 
       const addressHtml = state.config.endereco_entrega
         ? `<div style="background:var(--verde-pavao-suave); border-radius:12px; padding:12px; margin-top:12px; font-size:0.86rem; color:var(--verde-pavao);">
@@ -2228,7 +2323,7 @@
       document.getElementById('infoModalTitle').textContent = chosen.title;
       document.getElementById('infoModalBody').innerHTML = `
         <div style="text-align:center;">
-          <div style="display:flex; justify-content:center; margin-bottom:8px;">${getMascotSvg(92, false)}</div>
+          <div style="display:flex; justify-content:center; margin-bottom:8px;">${getMascotHtml(112, getNextMascot(), true)}</div>
           <p style="font-size:1.05rem; font-weight:800; color:var(--verde-pavao);">Muito obrigado, ${esc(guestName)}!</p>
           <p style="font-size:0.92rem; color:var(--texto-suave); margin-top:4px;">${chosen.msg}</p>
           <p style="font-size:0.9rem; margin-top:8px;">Registramos com carinho: <strong>${esc(itemName)}</strong>.</p>
@@ -2250,12 +2345,14 @@
       let closest = keys[0];
       for (const k of keys) { if (wk >= k) closest = k; }
 
+      document.getElementById('pregWalker').innerHTML = getMascotHtml(54, getNextMascot());
+
       document.getElementById('infoModalTitle').textContent = info.configured
         ? `🍼 Marco da Semana ${wk} de 40`
         : '🍼 A Jornada da MarshMallow';
       document.getElementById('infoModalBody').innerHTML = `
         <div style="text-align:center;">
-          <div style="display:flex; justify-content:center; margin-bottom:10px;">${getMascotSvg(84, false)}</div>
+          <div style="display:flex; justify-content:center; margin-bottom:10px;">${getMascotHtml(106, getNextMascot(), true)}</div>
           <p style="font-size:1rem; font-weight:800; color:var(--doce-de-leite); margin-bottom:8px;">
             ${info.configured ? WEEK_MILESTONES[closest] : 'Assim que os papais definirem a data prevista do parto, a MarshMallow vai caminhar semana a semana até a chegada!'}
           </p>
@@ -2269,10 +2366,12 @@
       const msg = 'Oi! Estou no site do Chá de Bebê & Casa Nova da MarshMallow e preciso de uma ajudinha.';
       const waMatheus = buildWhatsAppUrl(state.config.whatsapp_matheus, msg);
       const waMel = buildWhatsAppUrl(state.config.whatsapp_mel, msg);
+      document.getElementById('floatMascotIcon').innerHTML = getMascotHtml(34, getNextMascot());
+
       document.getElementById('infoModalTitle').textContent = '💬 Fale com os Papais';
       document.getElementById('infoModalBody').innerHTML = `
         <div style="text-align:center;">
-          <div style="display:flex; justify-content:center; margin-bottom:10px;">${getMascotSvg(86, true)}</div>
+          <div style="display:flex; justify-content:center; margin-bottom:10px;">${getMascotHtml(108, getNextMascot(), true)}</div>
           <p style="font-size:0.94rem; color:var(--texto-suave); margin-bottom:16px;">
             Ficou com dúvida sobre algum presente, entrega ou Pix? Clique abaixo para falar direto no WhatsApp!
           </p>
@@ -2636,15 +2735,17 @@
     }
 
     // =========================================================================
-    // 11. INICIALIZAÇÃO
+    // 11. INICIALIZAÇÃO (CADA LUGAR RECEBE UMA VERSÃO DIFERENTE)
     // =========================================================================
     function init() {
-      document.getElementById('heroMascotSvg').innerHTML = getMascotSvg(78, false);
-      document.getElementById('miniMascotCountdown').innerHTML = getMascotSvg(44, false);
-      document.getElementById('pregWalker').innerHTML = getMascotSvg(46, false);
-      document.getElementById('floatMascotIcon').innerHTML = getMascotSvg(30, true);
+      const heroMascot = getNextMascot();
+      currentHeroMascotId = heroMascot.id;
 
-      // Fechar modal clicando fora
+      document.getElementById('heroMascotSvg').innerHTML = getMascotHtml(94, heroMascot);
+      document.getElementById('miniMascotCountdown').innerHTML = getMascotHtml(54, getNextMascot());
+      document.getElementById('pregWalker').innerHTML = getMascotHtml(54, getNextMascot());
+      document.getElementById('floatMascotIcon').innerHTML = getMascotHtml(34, getNextMascot());
+
       document.querySelectorAll('.modal-backdrop').forEach(bg => {
         bg.addEventListener('click', (e) => {
           if (e.target === bg) bg.classList.remove('open');
